@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Italian Foodscape Lab — Build a Resilient Agrifood Chain. A bilingual serious game by Casogeographics." />
+  <title>Italian Foodscape Lab — Build a Resilient Agrifood Chain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#17342d;
+      --ink-soft:#38584f;
+      --cream:#f8f1e3;
+      --paper:#fffdf8;
+      --sand:#ead7b4;
+      --terracotta:#b95e3d;
+      --terracotta-dark:#8f432c;
+      --olive:#687747;
+      --olive-dark:#45582e;
+      --gold:#d49b45;
+      --teal:#2d7066;
+      --teal-soft:#dceee8;
+      --danger:#a94837;
+      --shadow:0 18px 55px rgba(34,55,43,.16);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(212,155,69,.12), transparent 26rem),
+        radial-gradient(circle at 88% 6%, rgba(45,112,102,.10), transparent 32rem),
+        #f5efe3;
+      font-family:"DM Sans",system-ui,sans-serif;
+      min-height:100vh;
+    }
+    button{font:inherit; cursor:pointer}
+    a{color:inherit}
+    .hidden{display:none!important}
+    .app-shell{min-height:100vh; overflow:hidden}
+    .topbar{
+      position:fixed; top:0; left:0; right:0; z-index:20;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:15px clamp(18px,4vw,56px);
+      background:rgba(248,241,227,.86);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(23,52,45,.09);
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand-mark{
+      width:38px; height:38px; border-radius:50%;
+      display:grid; place-items:center; color:white; font-size:19px;
+      background:linear-gradient(145deg,var(--olive),var(--teal));
+      box-shadow:0 7px 18px rgba(45,112,102,.23)
+    }
+    .brand-text strong{display:block; font-family:"Fraunces",serif; font-size:18px; letter-spacing:.1px}
+    .brand-text span{display:block; color:var(--ink-soft); font-size:11px; letter-spacing:.14em; text-transform:uppercase}
+    .top-actions{display:flex; gap:8px; align-items:center}
+    .lang-switch,.ghost-btn{
+      border:1px solid rgba(23,52,45,.18); background:rgba(255,255,255,.65);
+      color:var(--ink); border-radius:999px; padding:8px 11px; font-size:12px; font-weight:700;
+    }
+    .lang-switch.active{background:var(--ink); color:#fff}
+    .ghost-btn{display:none}
+    .hero{
+      min-height:100vh; display:grid; grid-template-columns:1.05fr .95fr;
+      align-items:stretch; padding-top:69px;
+    }
+    .hero-copy{
+      padding:clamp(44px,8vw,105px) clamp(24px,6vw,88px);
+      display:flex; flex-direction:column; justify-content:center;
+      background:
+       linear-gradient(135deg,rgba(248,241,227,.97),rgba(248,241,227,.91)),
+       url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85") center/cover;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px; width:max-content;
+      padding:8px 11px; border-radius:999px;
+      background:rgba(104,119,71,.12); color:var(--olive-dark);
+      font-size:11px; font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+    }
+    .kicker::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--terracotta)}
+    h1{
+      font-family:"Fraunces",serif; font-size:clamp(53px,7.1vw,102px);
+      line-height:.92; letter-spacing:-.06em; margin:25px 0 18px; max-width:760px;
+    }
+    h1 span{color:var(--terracotta)}
+    .hero-sub{
+      max-width:670px; color:var(--ink-soft); font-size:clamp(16px,1.55vw,20px); line-height:1.68;
+      margin:0 0 27px;
+    }
+    .hero-meta{display:flex; flex-wrap:wrap; gap:9px; margin-bottom:29px}
+    .hero-meta span{padding:8px 10px; border:1px solid rgba(23,52,45,.13); border-radius:999px; font-size:12px; color:var(--ink-soft); background:rgba(255,255,255,.48)}
+    .primary-btn,.secondary-btn{
+      border:0; border-radius:999px; padding:14px 19px; font-weight:700;
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      transition:.22s ease; width:max-content;
+    }
+    .primary-btn{background:var(--terracotta); color:#fff; box-shadow:0 12px 25px rgba(185,94,61,.24)}
+    .primary-btn:hover{background:var(--terracotta-dark); transform:translateY(-2px)}
+    .secondary-btn{background:rgba(255,255,255,.7); color:var(--ink); border:1px solid rgba(23,52,45,.15)}
+    .secondary-btn:hover{transform:translateY(-2px); background:white}
+    .hero-buttons{display:flex; flex-wrap:wrap; gap:10px}
+    .hero-visual{
+      position:relative; overflow:hidden; min-height:600px;
+      background:
+        linear-gradient(180deg,rgba(23,52,45,.08),rgba(23,52,45,.4)),
+        url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=88") center/cover;
+    }
+    .visual-card{
+      position:absolute; left:clamp(22px,5vw,65px); right:clamp(22px,5vw,65px); bottom:42px;
+      background:rgba(255,253,248,.93); border-radius:20px; padding:18px;
+      backdrop-filter:blur(13px); box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.58);
+    }
+    .visual-card .mini-label{font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--terracotta); font-weight:700}
+    .visual-card h3{font-family:"Fraunces"; margin:5px 0 5px; font-size:25px}
+    .visual-card p{margin:0; color:var(--ink-soft); font-size:14px; line-height:1.55}
+    .about{padding:85px clamp(24px,7vw,105px); background:#fffdf8}
+    .section-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:55px; align-items:start}
+    .section-title h2,.game-intro h2,.result-card h2{
+      font-family:"Fraunces"; font-size:clamp(35px,5vw,64px); line-height:1; margin:9px 0 16px; letter-spacing:-.045em
+    }
+    .section-title p,.about-copy p{color:var(--ink-soft); line-height:1.75}
+    .pillars{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:18px}
+    .pillar{
+      border-radius:18px; padding:17px; background:#f7f0e3; border:1px solid rgba(23,52,45,.08);
+    }
+    .pillar strong{display:block; margin:6px 0 4px}
+    .pillar span{font-size:13px; color:var(--ink-soft); line-height:1.45}
+    .pillar .icon{font-size:21px}
+    .game-area{padding:100px clamp(18px,6vw,90px) 80px; max-width:1500px; margin:auto}
+    .game-intro{max-width:850px; margin-bottom:21px}
+    .game-intro p{color:var(--ink-soft); line-height:1.65}
+    .dashboard{
+      position:sticky; top:69px; z-index:10;
+      display:grid; grid-template-columns:1.5fr repeat(5,minmax(0,1fr));
+      gap:10px; align-items:center; padding:12px;
+      border-radius:18px; background:rgba(255,253,248,.93); backdrop-filter:blur(14px);
+      border:1px solid rgba(23,52,45,.11); box-shadow:0 11px 24px rgba(34,55,43,.11);
+      margin-bottom:20px;
+    }
+    .progress-card{padding:3px 4px}
+    .progress-card strong{display:block; font-size:13px; margin-bottom:7px}
+    .progress-track{height:8px; background:#eadfce; border-radius:99px; overflow:hidden}
+    .progress-track span{display:block; height:100%; background:linear-gradient(90deg,var(--terracotta),var(--gold)); width:0%; transition:.35s}
+    .stat{
+      padding:8px 9px; border-radius:12px; background:#f7f0e3; min-width:0;
+    }
+    .stat small{display:block; color:var(--ink-soft); font-size:10px; text-transform:uppercase; letter-spacing:.1em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+    .stat b{font-size:17px; display:block; margin-top:1px}
+    .mission{
+      display:grid; grid-template-columns:minmax(240px,.88fr) minmax(0,1.12fr);
+      overflow:hidden; border-radius:var(--radius); background:#fffdf8;
+      box-shadow:var(--shadow); border:1px solid rgba(23,52,45,.08); min-height:540px;
+    }
+    .mission-image{position:relative; background-size:cover; background-position:center}
+    .mission-image::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(23,52,45,.05),rgba(23,52,45,.58))}
+    .mission-chapter{
+      position:absolute; left:20px; top:20px; z-index:1;
+      background:rgba(255,253,248,.91); border-radius:999px; padding:8px 11px;
+      color:var(--ink); font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    }
+    .mission-caption{
+      position:absolute; left:22px; right:22px; bottom:22px; z-index:1; color:white;
+    }
+    .mission-caption strong{font-family:"Fraunces"; display:block; font-size:31px; line-height:1}
+    .mission-caption span{display:block; font-size:13px; margin-top:7px; line-height:1.45; opacity:.91}
+    .mission-content{padding:clamp(23px,4vw,46px); display:flex; flex-direction:column}
+    .question-number{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--terracotta); font-weight:700}
+    .mission-content h3{font-family:"Fraunces"; font-size:clamp(30px,3.9vw,49px); line-height:1.02; margin:10px 0 12px; letter-spacing:-.035em}
+    .mission-content p{color:var(--ink-soft); line-height:1.65; margin:0 0 18px}
+    .options{display:grid; gap:10px; margin-top:auto}
+    .option-btn{
+      text-align:left; padding:15px 15px; border-radius:15px;
+      background:#f8f2e7; border:1px solid rgba(23,52,45,.09); color:var(--ink);
+      transition:.18s;
+    }
+    .option-btn:hover{background:#fff; border-color:rgba(185,94,61,.48); transform:translateY(-2px); box-shadow:0 9px 19px rgba(23,52,45,.08)}
+    .option-btn strong{display:block; font-size:15px; margin-bottom:3px}
+    .option-btn span{display:block; font-size:13px; color:var(--ink-soft); line-height:1.44}
+    .feedback{
+      margin-top:auto; padding-top:18px;
+    }
+    .feedback-box{border-radius:15px; padding:15px; background:#eef4ea; border:1px solid rgba(104,119,71,.22)}
+    .feedback-box.bad{background:#f9ebe7; border-color:rgba(169,72,55,.21)}
+    .feedback-box strong{display:block; margin-bottom:6px}
+    .feedback-box p{font-size:14px; line-height:1.52; margin:0}
+    .feedback-actions{display:flex; justify-content:flex-end; margin-top:12px}
+    .result-wrap{max-width:1100px; margin:0 auto; padding:104px 20px 65px}
+    .result-card{
+      background:#fffdf8; border-radius:var(--radius); padding:clamp(25px,6vw,65px);
+      box-shadow:var(--shadow); border:1px solid rgba(23,52,45,.09)
+    }
+    .result-kicker{color:var(--terracotta); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.16em}
+    .result-card p{color:var(--ink-soft); line-height:1.7}
+    .result-score{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:24px 0}
+    .result-stat{padding:13px; background:#f8f1e5; border-radius:15px}
+    .result-stat small{display:block; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-soft); font-size:10px}
+    .result-stat b{display:block; font-size:24px; margin-top:2px}
+    .recap{margin:20px 0 0; display:grid; gap:8px}
+    .recap-item{padding:12px 14px; border-radius:12px; background:#f8f1e5; font-size:13px; color:var(--ink-soft)}
+    .recap-item b{color:var(--ink)}
+    .footer{
+      padding:34px clamp(20px,5vw,75px); background:var(--ink); color:#e8f0eb;
+      display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center;
+    }
+    .footer strong{font-family:"Fraunces"; font-size:20px}
+    .footer span,.footer a{font-size:12px; color:#cbd8d3; text-decoration:none; line-height:1.55}
+    .footer-note{max-width:850px}
+    @media(max-width:950px){
+      .hero{grid-template-columns:1fr}
+      .hero-visual{min-height:390px}
+      .section-grid{grid-template-columns:1fr; gap:10px}
+      .dashboard{grid-template-columns:1fr repeat(5,minmax(58px,1fr)); overflow:auto}
+      .mission{grid-template-columns:1fr}
+      .mission-image{height:250px}
+    }
+    @media(max-width:620px){
+      .topbar{padding:12px 14px}
+      .brand-text strong{font-size:15px}
+      .brand-text span{font-size:9px}
+      .hero{padding-top:61px}
+      .hero-copy{padding:52px 22px 45px}
+      h1{font-size:58px}
+      .hero-visual{min-height:310px}
+      .visual-card{bottom:20px; left:16px; right:16px; padding:14px}
+      .visual-card h3{font-size:21px}
+      .about{padding:62px 20px}
+      .pillars{grid-template-columns:1fr}
+      .game-area{padding:82px 13px 55px}
+      .dashboard{top:61px; gap:6px; padding:7px; grid-template-columns:130px repeat(5,62px)}
+      .stat{padding:6px}
+      .stat small{font-size:8px}
+      .stat b{font-size:15px}
+      .mission{border-radius:18px}
+      .mission-content{padding:20px}
+      .mission-content h3{font-size:35px}
+      .result-score{grid-template-columns:repeat(2,1fr)}
+      .footer{padding:28px 20px}
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div class="brand-text">
+        <strong>Italian Foodscape Lab</strong>
+        <span>by Casogeographics</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="lang-switch active" data-lang="it">IT</button>
+      <button class="lang-switch" data-lang="en">EN</button>
+      <button class="ghost-btn" id="restartTop">↻</button>
+    </div>
+  </header>
+
+  <main id="landing">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker" data-i18n="heroKicker">Serious game bilingue · scenario italiano fittizio</div>
+        <h1><span>Italian</span><br>Foodscape<br>Lab</h1>
+        <p class="hero-sub" data-i18n="heroSub">Costruisci una filiera agroalimentare resiliente nella Valle del Levante. Ogni decisione collega qualità, territorio, sostenibilità e fiducia.</p>
+        <div class="hero-meta">
+          <span data-i18n="meta1">12 decisioni strategiche</span>
+          <span data-i18n="meta2">4 capitoli</span>
+          <span data-i18n="meta3">IT / EN</span>
+          <span data-i18n="meta4">Scenario indipendente</span>
+        </div>
+        <div class="hero-buttons">
+          <button class="primary-btn" id="startGame"><span data-i18n="start">Avvia la simulazione</span> →</button>
+          <button class="secondary-btn" id="learnMore" data-i18n="learnMore">Scopri il laboratorio</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="mini-label" data-i18n="placeLabel">Territorio immaginario</div>
+          <h3 data-i18n="placeTitle">Valle del Levante</h3>
+          <p data-i18n="placeCopy">Una valle mediterranea tra colline, piccoli centri, campi coltivati e imprese di trasformazione. Il tuo compito: creare valore senza perdere il territorio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-grid">
+        <div class="section-title">
+          <div class="kicker" data-i18n="aboutKicker">Non è solo un gioco</div>
+          <h2 data-i18n="aboutTitle">Un laboratorio di filiera.</h2>
+          <p data-i18n="aboutLead">Le filiere alimentari non sono semplici sequenze produttive: sono sistemi territoriali complessi.</p>
+        </div>
+        <div class="about-copy">
+          <p data-i18n="aboutText">Italian Foodscape Lab traduce questa complessità in decisioni concrete. Dovrai bilanciare margini economici, qualità, consumo di risorse, logistica, tracciabilità, memoria locale e coinvolgimento delle comunità.</p>
+          <div class="pillars">
+            <div class="pillar"><div class="icon">🌾</div><strong data-i18n="pillar1t">Materia prima</strong><span data-i18n="pillar1c">Qualità, diversificazione e rapporto con i produttori.</span></div>
+            <div class="pillar"><div class="icon">💧</div><strong data-i18n="pillar2t">Risorse</strong><span data-i18n="pillar2c">Acqua, energia, clima e capacità di adattamento.</span></div>
+            <div class="pillar"><div class="icon">🧭</div><strong data-i18n="pillar3t">Territorio</strong><span data-i18n="pillar3c">Paesaggi, saperi, comunità e identità produttive.</span></div>
+            <div class="pillar"><div class="icon">🔎</div><strong data-i18n="pillar4t">Fiducia</strong><span data-i18n="pillar4c">Tracciabilità, trasparenza e credibilità della narrazione.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="game-area hidden" id="game">
+    <div class="game-intro">
+      <div class="kicker" data-i18n="gameKicker">Valle del Levante · filiera pilota</div>
+      <h2 data-i18n="gameTitle">Costruisci un sistema che regga nel tempo.</h2>
+      <p data-i18n="gameLead">Le scelte migliori non massimizzano un solo indicatore: tengono insieme economia, ambiente e territorio.</p>
+    </div>
+
+    <div class="dashboard">
+      <div class="progress-card">
+        <strong id="progressLabel">Decisione 1 / 12</strong>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </div>
+      <div class="stat"><small data-i18n="statBudget">Budget</small><b id="budget">70</b></div>
+      <div class="stat"><small data-i18n="statResilience">Resilienza</small><b id="resilience">50</b></div>
+      <div class="stat"><small data-i18n="statSustainability">Sostenibilità</small><b id="sustainability">50</b></div>
+      <div class="stat"><small data-i18n="statIdentity">Identità</small><b id="identity">50</b></div>
+      <div class="stat"><small data-i18n="statTrust">Fiducia</small><b id="trust">50</b></div>
+    </div>
+
+    <article class="mission">
+      <div class="mission-image" id="missionImage">
+        <div class="mission-chapter" id="chapterLabel"></div>
+        <div class="mission-caption">
+          <strong id="captionTitle"></strong>
+          <span id="captionCopy"></span>
+        </div>
+      </div>
+      <div class="mission-content">
+        <div class="question-number" id="questionNumber"></div>
+        <h3 id="questionTitle"></h3>
+        <p id="questionText"></p>
+        <div class="options" id="options"></div>
+        <div class="feedback hidden" id="feedback">
+          <div class="feedback-box" id="feedbackBox">
+            <strong id="feedbackTitle"></strong>
+            <p id="feedbackText"></p>
+          </div>
+          <div class="feedback-actions">
+            <button class="primary-btn" id="nextBtn"><span data-i18n="next">Continua</span> →</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="result-wrap hidden" id="result">
+    <div class="result-card">
+      <div class="result-kicker" data-i18n="resultKicker">Report finale · Valle del Levante</div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <div class="result-score">
+        <div class="result-stat"><small data-i18n="statBudget">Budget</small><b id="rbudget"></b></div>
+        <div class="result-stat"><small data-i18n="statResilience">Resilienza</small><b id="rresilience"></b></div>
+        <div class="result-stat"><small data-i18n="statSustainability">Sostenibilità</small><b id="rsustainability"></b></div>
+        <div class="result-stat"><small data-i18n="statIdentity">Identità</small><b id="ridentity"></b></div>
+        <div class="result-stat"><small data-i18n="statTrust">Fiducia</small><b id="rtrust"></b></div>
+      </div>
+      <p data-i18n="recapTitle"><strong>Le tue decisioni principali:</strong></p>
+      <div class="recap" id="recap"></div>
+      <div class="hero-buttons" style="margin-top:24px">
+        <button class="primary-btn" id="restart"><span data-i18n="restart">Ricomincia</span> ↻</button>
+        <button class="secondary-btn" id="backHome" data-i18n="backHome">Torna alla home</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <strong>Italian Foodscape Lab</strong><br>
+      <span data-i18n="footerBy">Independent concept prototype by Casogeographics.</span>
+    </div>
+    <div class="footer-note">
+      <span data-i18n="footerNote">Scenario, territorio e filiera sono fittizi. Il prototipo è stato sviluppato esclusivamente a fini esplorativi ed educational. Non rappresenta un progetto commissionato o ufficiale di soggetti terzi. Immagini: Unsplash.</span>
+    </div>
+    <div>
+      <a href="https://www.casogeographics.com" target="_blank" rel="noopener">www.casogeographics.com</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const translations = {
+  it:{
+    heroKicker:"Serious game bilingue · scenario italiano fittizio",
+    heroSub:"Costruisci una filiera agroalimentare resiliente nella Valle del Levante. Ogni decisione collega qualità, territorio, sostenibilità e fiducia.",
+    meta1:"12 decisioni strategiche",meta2:"4 capitoli",meta3:"IT / EN",meta4:"Scenario indipendente",
+    start:"Avvia la simulazione",learnMore:"Scopri il laboratorio",
+    placeLabel:"Territorio immaginario",placeTitle:"Valle del Levante",
+    placeCopy:"Una valle mediterranea tra colline, piccoli centri, campi coltivati e imprese di trasformazione. Il tuo compito: creare valore senza perdere il territorio.",
+    aboutKicker:"Non è solo un gioco",aboutTitle:"Un laboratorio di filiera.",
+    aboutLead:"Le filiere alimentari non sono semplici sequenze produttive: sono sistemi territoriali complessi.",
+    aboutText:"Italian Foodscape Lab traduce questa complessità in decisioni concrete. Dovrai bilanciare margini economici, qualità, consumo di risorse, logistica, tracciabilità, memoria locale e coinvolgimento delle comunità.",
+    pillar1t:"Materia prima",pillar1c:"Qualità, diversificazione e rapporto con i produttori.",
+    pillar2t:"Risorse",pillar2c:"Acqua, energia, clima e capacità di adattamento.",
+    pillar3t:"Territorio",pillar3c:"Paesaggi, saperi, comunità e identità produttive.",
+    pillar4t:"Fiducia",pillar4c:"Tracciabilità, trasparenza e credibilità della narrazione.",
+    gameKicker:"Valle del Levante · filiera pilota",
+    gameTitle:"Costruisci un sistema che regga nel tempo.",
+    gameLead:"Le scelte migliori non massimizzano un solo indicatore: tengono insieme economia, ambiente e territorio.",
+    statBudget:"Budget",statResilience:"Resilienza",statSustainability:"Sostenibilità",statIdentity:"Identità",statTrust:"Fiducia",
+    next:"Continua",restart:"Ricomincia",backHome:"Torna alla home",
+    resultKicker:"Report finale · Valle del Levante",recapTitle:"<strong>Le tue decisioni principali:</strong>",
+    footerBy:"Independent concept prototype by Casogeographics.",
+    footerNote:"Scenario, territorio e filiera sono fittizi. Il prototipo è stato sviluppato esclusivamente a fini esplorativi ed educational. Non rappresenta un progetto commissionato o ufficiale di soggetti terzi. Immagini: Unsplash."
+  },
+  en:{
+    heroKicker:"Bilingual serious game · fictional Italian scenario",
+    heroSub:"Build a resilient agrifood chain in Valle del Levante. Every decision connects quality, territory, sustainability and trust.",
+    meta1:"12 strategic decisions",meta2:"4 chapters",meta3:"IT / EN",meta4:"Independent scenario",
+    start:"Start the simulation",learnMore:"Discover the lab",
+    placeLabel:"Fictional territory",placeTitle:"Valle del Levante",
+    placeCopy:"A Mediterranean valley of hills, small towns, cultivated fields and processing companies. Your task: create value without losing the territory.",
+    aboutKicker:"More than a game",aboutTitle:"A supply-chain laboratory.",
+    aboutLead:"Food chains are not simple production sequences: they are complex territorial systems.",
+    aboutText:"Italian Foodscape Lab turns this complexity into practical decisions. You will balance economic margins, quality, resource consumption, logistics, traceability, local memory and community involvement.",
+    pillar1t:"Raw materials",pillar1c:"Quality, diversification and relations with producers.",
+    pillar2t:"Resources",pillar2c:"Water, energy, climate and adaptive capacity.",
+    pillar3t:"Territory",pillar3c:"Landscapes, knowledge, communities and productive identities.",
+    pillar4t:"Trust",pillar4c:"Traceability, transparency and credible storytelling.",
+    gameKicker:"Valle del Levante · pilot chain",
+    gameTitle:"Build a system that lasts.",
+    gameLead:"The best choices do not maximise a single indicator: they connect economy, environment and territory.",
+    statBudget:"Budget",statResilience:"Resilience",statSustainability:"Sustainability",statIdentity:"Identity",statTrust:"Trust",
+    next:"Continue",restart:"Restart",backHome:"Back to home",
+    resultKicker:"Final report · Valle del Levante",recapTitle:"<strong>Your key decisions:</strong>",
+    footerBy:"Independent concept prototype by Casogeographics.",
+    footerNote:"The scenario, territory and supply chain are fictional. This prototype was developed for exploratory and educational purposes only. It is not a commissioned or official project of any third party. Images: Unsplash."
+  }
+};
+
+const missions = [
+{
+ chapter:{it:"Capitolo 1 · Radici",en:"Chapter 1 · Roots"},
+ caption:{it:"Il paesaggio non è uno sfondo.",en:"The landscape is not a backdrop."},
+ captionCopy:{it:"È il primo anello della filiera.",en:"It is the first link in the chain."},
+ image:"https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Da dove parte la tua filiera?",en:"Where does your chain begin?"},
+ text:{it:"La Valle del Levante ha una varietà cerealicola locale, meno produttiva ma adatta al clima secco. Le alternative standard garantiscono quantità maggiori e costi più bassi.",en:"Valle del Levante has a local cereal variety, less productive but suited to dry conditions. Standard alternatives guarantee higher volumes and lower costs."},
+ options:[
+  {label:{it:"Punta tutto sulla varietà standard",en:"Rely entirely on the standard variety"},desc:{it:"Massimizzi i volumi e semplifichi gli acquisti.",en:"Maximise volumes and simplify procurement."},delta:{budget:12,resilience:-10,sustainability:-5,identity:-12,trust:-4},feedback:{it:"La filiera parte veloce, ma diventa dipendente da una sola soluzione e perde riconoscibilità territoriale.",en:"The chain starts quickly, but depends on a single solution and loses territorial distinctiveness."}},
+  {label:{it:"Usa soltanto la varietà locale",en:"Use only the local variety"},desc:{it:"Rafforzi l’identità, ma con maggiori costi e rischi produttivi.",en:"Strengthen identity, but with higher costs and production risks."},delta:{budget:-10,resilience:2,sustainability:8,identity:15,trust:7},feedback:{it:"La scelta rafforza il racconto territoriale, ma espone la filiera a una disponibilità limitata.",en:"The choice strengthens the territorial story, but exposes the chain to limited availability."}},
+  {label:{it:"Costruisci un mix locale e adattivo",en:"Build a local and adaptive mix"},desc:{it:"Diversifichi gli approvvigionamenti e accompagni i produttori.",en:"Diversify sourcing and support producers."},delta:{budget:-5,resilience:14,sustainability:10,identity:12,trust:8},feedback:{it:"La diversificazione richiede coordinamento, ma crea una base più solida e riconoscibile.",en:"Diversification requires coordination, but creates a stronger and more distinctive foundation."}}
+ ]},
+{
+ chapter:{it:"Capitolo 1 · Radici",en:"Chapter 1 · Roots"},
+ caption:{it:"La qualità nasce nei rapporti.",en:"Quality grows from relationships."},
+ captionCopy:{it:"Non solo nei disciplinari.",en:"Not only from specifications."},
+ image:"https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Come coinvolgi gli agricoltori?",en:"How do you involve farmers?"},
+ text:{it:"I produttori locali chiedono garanzie minime e assistenza tecnica per investire nella filiera. Un acquisto spot sarebbe più economico nell’immediato.",en:"Local producers ask for minimum guarantees and technical support to invest in the chain. Spot purchasing would be cheaper in the short term."},
+ options:[
+  {label:{it:"Acquisti spot al prezzo più conveniente",en:"Buy spot at the lowest available price"},desc:{it:"Mantieni flessibilità e riduci i costi iniziali.",en:"Maintain flexibility and reduce initial costs."},delta:{budget:10,resilience:-10,sustainability:-2,identity:-7,trust:-10},feedback:{it:"Risparmi oggi, ma non costruisci una comunità produttiva stabile.",en:"You save today, but do not build a stable producer community."}},
+  {label:{it:"Contratti pluriennali e assistenza tecnica",en:"Multi-year contracts and technical support"},desc:{it:"Condividi rischi e obiettivi con i produttori.",en:"Share risks and objectives with producers."},delta:{budget:-8,resilience:15,sustainability:9,identity:10,trust:13},feedback:{it:"La filiera diventa più lenta da costruire, ma molto più credibile e resiliente.",en:"The chain takes longer to build, but becomes far more credible and resilient."}},
+  {label:{it:"Accordi annuali senza servizi aggiuntivi",en:"Annual agreements without extra services"},desc:{it:"Una soluzione intermedia con impegno limitato.",en:"A middle option with limited commitment."},delta:{budget:-2,resilience:4,sustainability:2,identity:3,trust:2},feedback:{it:"La collaborazione parte, ma resta fragile e facilmente reversibile.",en:"Cooperation begins, but remains fragile and easily reversible."}}
+ ]},
+{
+ chapter:{it:"Capitolo 1 · Radici",en:"Chapter 1 · Roots"},
+ caption:{it:"L’acqua è una scelta strategica.",en:"Water is a strategic choice."},
+ captionCopy:{it:"Prima ancora che un costo.",en:"Before it becomes a cost."},
+ image:"https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"La valle affronta una stagione secca.",en:"The valley faces a dry season."},
+ text:{it:"La disponibilità idrica diminuisce. Devi scegliere come intervenire senza compromettere produttività e territorio.",en:"Water availability is declining. You must act without compromising productivity and territory."},
+ options:[
+  {label:{it:"Aumenti i prelievi per salvare i volumi",en:"Increase withdrawals to protect volumes"},desc:{it:"Difendi la produzione nell’immediato.",en:"Protect production in the short term."},delta:{budget:-3,resilience:-12,sustainability:-16,identity:-4,trust:-8},feedback:{it:"La produzione regge per una stagione, ma la pressione sulla risorsa idrica diventa insostenibile.",en:"Production survives for one season, but pressure on water resources becomes unsustainable."}},
+  {label:{it:"Investi in irrigazione efficiente e monitoraggio",en:"Invest in efficient irrigation and monitoring"},desc:{it:"Riduci gli sprechi e migliori la capacità di risposta.",en:"Reduce waste and improve adaptive capacity."},delta:{budget:-11,resilience:15,sustainability:15,identity:2,trust:7},feedback:{it:"L’investimento riduce il margine iniziale, ma protegge la filiera negli anni successivi.",en:"The investment reduces initial margin, but protects the chain in future years."}},
+  {label:{it:"Riduci temporaneamente le superfici coltivate",en:"Temporarily reduce cultivated areas"},desc:{it:"Accetti meno volumi per ridurre la pressione ambientale.",en:"Accept lower volumes to reduce environmental pressure."},delta:{budget:-8,resilience:5,sustainability:10,identity:1,trust:4},feedback:{it:"La scelta è prudente, ma non sostituisce una strategia strutturale di adattamento.",en:"The choice is prudent, but does not replace a structural adaptation strategy."}}
+ ]},
+{
+ chapter:{it:"Capitolo 2 · Trasformazione",en:"Chapter 2 · Processing"},
+ caption:{it:"Produrre meglio significa scegliere.",en:"Producing better means choosing."},
+ captionCopy:{it:"Non aggiungere soltanto tecnologia.",en:"Not merely adding technology."},
+ image:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Come rinnovi l’impianto?",en:"How do you upgrade the plant?"},
+ text:{it:"Lo stabilimento di trasformazione è efficiente ma datato. Puoi investire gradualmente oppure accelerare il rinnovamento.",en:"The processing plant is efficient but dated. You can invest gradually or accelerate renovation."},
+ options:[
+  {label:{it:"Rinvii gli investimenti",en:"Postpone investment"},desc:{it:"Proteggi la liquidità per il lancio commerciale.",en:"Protect cash flow for commercial launch."},delta:{budget:12,resilience:-10,sustainability:-12,identity:0,trust:-4},feedback:{it:"Il budget migliora, ma la filiera resta vulnerabile a rincari energetici e guasti.",en:"The budget improves, but the chain remains vulnerable to energy price rises and breakdowns."}},
+  {label:{it:"Interventi mirati su energia e recupero dell’acqua",en:"Target energy and water recovery"},desc:{it:"Agisci sui consumi principali con un piano realistico.",en:"Act on major consumption areas with a realistic plan."},delta:{budget:-9,resilience:10,sustainability:16,identity:0,trust:7},feedback:{it:"Una modernizzazione selettiva produce risultati misurabili e credibili.",en:"Selective modernisation delivers measurable and credible results."}},
+  {label:{it:"Automazione totale immediata",en:"Immediate full automation"},desc:{it:"Trasformi radicalmente l’impianto in un’unica fase.",en:"Radically transform the plant in one phase."},delta:{budget:-20,resilience:9,sustainability:8,identity:-6,trust:1},feedback:{it:"La tecnologia aiuta, ma l’investimento è pesante e rischia di scollegarsi dal sistema locale.",en:"Technology helps, but the investment is heavy and risks disconnecting from the local system."}}
+ ]},
+{
+ chapter:{it:"Capitolo 2 · Trasformazione",en:"Chapter 2 · Processing"},
+ caption:{it:"La logistica ridisegna il territorio.",en:"Logistics reshapes territory."},
+ captionCopy:{it:"Ogni chilometro ha un costo nascosto.",en:"Every kilometre has a hidden cost."},
+ image:"https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Quale rete logistica scegli?",en:"Which logistics network do you choose?"},
+ text:{it:"La distribuzione nazionale può essere centralizzata oppure organizzata attraverso nodi regionali e collaborazioni locali.",en:"National distribution can be centralised or organised through regional hubs and local partnerships."},
+ options:[
+  {label:{it:"Un unico hub nazionale",en:"A single national hub"},desc:{it:"Semplifichi il controllo e riduci i costi operativi.",en:"Simplify control and reduce operating costs."},delta:{budget:8,resilience:-9,sustainability:-9,identity:-4,trust:-3},feedback:{it:"L’efficienza cresce, ma anche la dipendenza da un solo nodo logistico.",en:"Efficiency improves, but so does dependence on a single logistics node."}},
+  {label:{it:"Nodi regionali e trasporti intermodali",en:"Regional hubs and intermodal transport"},desc:{it:"Riduci vulnerabilità ed emissioni, con più coordinamento.",en:"Reduce vulnerability and emissions, with more coordination."},delta:{budget:-7,resilience:13,sustainability:13,identity:3,trust:5},feedback:{it:"La rete è più complessa, ma assorbe meglio crisi e interruzioni.",en:"The network is more complex, but absorbs crises and disruptions better."}},
+  {label:{it:"Distribuzione locale quasi esclusiva",en:"Almost exclusively local distribution"},desc:{it:"Rinunci alla crescita nazionale per consolidare il territorio.",en:"Give up national growth to consolidate the territory."},delta:{budget:-9,resilience:4,sustainability:8,identity:11,trust:6},feedback:{it:"Il radicamento cresce, ma il modello perde capacità di scala.",en:"Local roots grow, but the model loses scalability."}}
+ ]},
+{
+ chapter:{it:"Capitolo 2 · Trasformazione",en:"Chapter 2 · Processing"},
+ caption:{it:"Misurare significa poter spiegare.",en:"Measuring means being able to explain."},
+ captionCopy:{it:"E poter correggere.",en:"And being able to improve."},
+ image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Quanto investi nella tracciabilità?",en:"How much do you invest in traceability?"},
+ text:{it:"I distributori chiedono dati verificabili. Puoi limitarti agli obblighi minimi oppure costruire una tracciabilità leggibile anche dal pubblico.",en:"Distributors ask for verifiable data. You can meet minimum obligations or build traceability that the public can understand."},
+ options:[
+  {label:{it:"Solo adempimenti minimi",en:"Minimum compliance only"},desc:{it:"Eviti investimenti ulteriori.",en:"Avoid further investment."},delta:{budget:7,resilience:-3,sustainability:-2,identity:-2,trust:-10},feedback:{it:"La filiera è formalmente conforme, ma non costruisce fiducia differenziale.",en:"The chain is formally compliant, but builds no distinctive trust."}},
+  {label:{it:"Dashboard interna con dati completi",en:"Internal dashboard with full data"},desc:{it:"Migliori controllo e gestione senza esporre troppe informazioni.",en:"Improve control and management without publishing too much."},delta:{budget:-6,resilience:8,sustainability:7,identity:1,trust:5},feedback:{it:"La filiera diventa più governabile, ma il valore narrativo resta limitato.",en:"The chain becomes easier to manage, but storytelling value remains limited."}},
+  {label:{it:"Tracciabilità trasparente con QR narrativo",en:"Transparent traceability with narrative QR"},desc:{it:"Colleghi dati, produttori e territori in modo accessibile.",en:"Connect data, producers and territories in an accessible way."},delta:{budget:-9,resilience:8,sustainability:8,identity:10,trust:16},feedback:{it:"La tracciabilità diventa uno strumento di gestione e una storia verificabile.",en:"Traceability becomes both a management tool and a verifiable story."}}
+ ]},
+{
+ chapter:{it:"Capitolo 3 · Identità",en:"Chapter 3 · Identity"},
+ caption:{it:"Un prodotto racconta un paesaggio.",en:"A product tells a landscape."},
+ captionCopy:{it:"Ma solo se il racconto è credibile.",en:"But only if the story is credible."},
+ image:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Come presenti la Valle del Levante?",en:"How do you present Valle del Levante?"},
+ text:{it:"Il team marketing propone una campagna emozionale molto forte, ma alcuni elementi non sono documentati. Devi scegliere il tono della narrazione.",en:"The marketing team proposes a strong emotional campaign, but some elements are undocumented. You must choose the tone of the story."},
+ options:[
+  {label:{it:"Racconto spettacolare senza troppi vincoli",en:"Spectacular story with few constraints"},desc:{it:"Usi immagini potenti e semplifichi la storia.",en:"Use powerful images and simplify the story."},delta:{budget:10,resilience:-1,sustainability:-2,identity:-6,trust:-14},feedback:{it:"La campagna colpisce, ma il racconto diventa fragile quando viene verificato.",en:"The campaign makes an impact, but the story becomes fragile when checked."}},
+  {label:{it:"Narrazione documentata e riconoscibile",en:"Documented and distinctive storytelling"},desc:{it:"Colleghi paesaggi, fonti, dati e testimonianze.",en:"Connect landscapes, sources, data and testimonies."},delta:{budget:-4,resilience:2,sustainability:3,identity:14,trust:13},feedback:{it:"Il racconto è meno urlato, ma molto più durevole e riutilizzabile.",en:"The story is less loud, but far more durable and reusable."}},
+  {label:{it:"Comunicazione puramente tecnica",en:"Purely technical communication"},desc:{it:"Eviti rischi reputazionali, ma rinunci alla dimensione culturale.",en:"Avoid reputational risk but give up the cultural dimension."},delta:{budget:-2,resilience:2,sustainability:3,identity:-8,trust:4},feedback:{it:"La comunicazione è corretta, ma non trasforma il prodotto in patrimonio condiviso.",en:"Communication is correct, but does not turn the product into shared heritage."}}
+ ]},
+{
+ chapter:{it:"Capitolo 3 · Identità",en:"Chapter 3 · Identity"},
+ caption:{it:"La memoria è un’infrastruttura.",en:"Memory is infrastructure."},
+ captionCopy:{it:"Anche quando non appare nei bilanci.",en:"Even when it is absent from accounts."},
+ image:"https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Che ruolo assegni alla memoria locale?",en:"What role do you give local memory?"},
+ text:{it:"Associazioni e scuole propongono di raccogliere fotografie, testimonianze e storie del lavoro legate alla filiera.",en:"Associations and schools propose collecting photographs, testimonies and work stories connected to the chain."},
+ options:[
+  {label:{it:"Nessun investimento: non è prioritario",en:"No investment: it is not a priority"},desc:{it:"Concentri tutte le risorse sul prodotto.",en:"Focus all resources on the product."},delta:{budget:6,resilience:-2,sustainability:0,identity:-13,trust:-5},feedback:{it:"La filiera produce, ma non costruisce un patrimonio culturale condiviso.",en:"The chain produces, but does not build shared cultural heritage."}},
+  {label:{it:"Archivio digitale partecipato",en:"Participatory digital archive"},desc:{it:"Raccogli fonti e memorie con criteri verificabili.",en:"Collect sources and memories using verifiable criteria."},delta:{budget:-8,resilience:3,sustainability:1,identity:16,trust:11},feedback:{it:"La memoria diventa una risorsa pubblica e un elemento distintivo della filiera.",en:"Memory becomes a public resource and a distinctive element of the chain."}},
+  {label:{it:"Evento celebrativo annuale",en:"Annual celebratory event"},desc:{it:"Crei visibilità senza costruire un archivio permanente.",en:"Create visibility without building a permanent archive."},delta:{budget:-4,resilience:0,sustainability:0,identity:7,trust:2},feedback:{it:"L’evento rafforza la visibilità, ma lascia poche tracce utilizzabili nel tempo.",en:"The event strengthens visibility, but leaves few resources for long-term use."}}
+ ]},
+{
+ chapter:{it:"Capitolo 3 · Identità",en:"Chapter 3 · Identity"},
+ caption:{it:"Le comunità non sono comparse.",en:"Communities are not extras."},
+ captionCopy:{it:"Sono parte della governance.",en:"They are part of governance."},
+ image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Come coinvolgi il territorio?",en:"How do you involve the territory?"},
+ text:{it:"La nuova filiera suscita interesse, ma anche timori: aumento dei flussi logistici, uso delle risorse e rischio di trasformare la valle in una semplice vetrina.",en:"The new chain attracts interest, but also concern: increased logistics, resource use and the risk of turning the valley into a showcase."},
+ options:[
+  {label:{it:"Comunichi il progetto solo dopo il lancio",en:"Communicate only after launch"},desc:{it:"Eviti rallentamenti nella fase iniziale.",en:"Avoid delays in the initial phase."},delta:{budget:5,resilience:-5,sustainability:-2,identity:-5,trust:-13},feedback:{it:"Il lancio è più rapido, ma cresce la distanza tra impresa e territorio.",en:"Launch is faster, but distance between company and territory grows."}},
+  {label:{it:"Tavolo territoriale con obiettivi misurabili",en:"Territorial forum with measurable goals"},desc:{it:"Coinvolgi produttori, scuole, enti e associazioni.",en:"Involve producers, schools, institutions and associations."},delta:{budget:-7,resilience:10,sustainability:8,identity:10,trust:15},feedback:{it:"La governance richiede tempo, ma riduce conflitti e migliora la qualità delle decisioni.",en:"Governance takes time, but reduces conflict and improves decision quality."}},
+  {label:{it:"Campagna promozionale locale",en:"Local promotional campaign"},desc:{it:"Punti su visibilità e consenso rapido.",en:"Aim for visibility and rapid approval."},delta:{budget:-3,resilience:0,sustainability:0,identity:4,trust:1},feedback:{it:"La comunicazione aiuta, ma non sostituisce un confronto reale.",en:"Communication helps, but does not replace genuine dialogue."}}
+ ]},
+{
+ chapter:{it:"Capitolo 4 · Futuro",en:"Chapter 4 · Future"},
+ caption:{it:"La crisi rivela il progetto.",en:"Crisis reveals the project."},
+ captionCopy:{it:"E i suoi punti deboli.",en:"And its weak points."},
+ image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Una frana interrompe la strada principale.",en:"A landslide blocks the main road."},
+ text:{it:"Per dieci giorni il collegamento più rapido con l’hub logistico non è disponibile. Come reagisci?",en:"For ten days the fastest connection to the logistics hub is unavailable. How do you respond?"},
+ options:[
+  {label:{it:"Aspetti la riapertura della strada",en:"Wait for the road to reopen"},desc:{it:"Eviti costi aggiuntivi, ma blocchi le consegne.",en:"Avoid extra costs but stop deliveries."},delta:{budget:3,resilience:-14,sustainability:0,identity:0,trust:-10},feedback:{it:"La soluzione è economica, ma dimostra che la rete non era preparata.",en:"The solution is economical, but proves that the network was not prepared."}},
+  {label:{it:"Attivi i nodi alternativi e coordini i distributori",en:"Activate alternative hubs and coordinate distributors"},desc:{it:"Usi la rete costruita in precedenza.",en:"Use the network built earlier."},delta:{budget:-5,resilience:15,sustainability:4,identity:1,trust:9},feedback:{it:"La crisi diventa un test superato: la filiera mantiene continuità e credibilità.",en:"The crisis becomes a test passed: the chain maintains continuity and credibility."}},
+  {label:{it:"Sposti tutto su trasporto stradale urgente",en:"Switch everything to urgent road transport"},desc:{it:"Difendi le consegne a ogni costo.",en:"Protect deliveries at any cost."},delta:{budget:-12,resilience:2,sustainability:-11,identity:0,trust:1},feedback:{it:"Le consegne arrivano, ma il costo economico e ambientale è elevato.",en:"Deliveries arrive, but economic and environmental costs are high."}}
+ ]},
+{
+ chapter:{it:"Capitolo 4 · Futuro",en:"Chapter 4 · Future"},
+ caption:{it:"Crescere non significa perdere il controllo.",en:"Growth does not mean losing control."},
+ captionCopy:{it:"Se la scala resta governabile.",en:"If scale remains governable."},
+ image:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Arriva un grande distributore.",en:"A major distributor approaches you."},
+ text:{it:"Un operatore nazionale propone un accordo molto vantaggioso, ma chiede volumi elevati e standardizzazione spinta.",en:"A national operator offers a highly advantageous agreement, but demands high volumes and strong standardisation."},
+ options:[
+  {label:{it:"Accetti senza condizioni",en:"Accept without conditions"},desc:{it:"Aumenti rapidamente ricavi e visibilità.",en:"Rapidly increase revenues and visibility."},delta:{budget:17,resilience:-9,sustainability:-5,identity:-14,trust:-5},feedback:{it:"La crescita accelera, ma il territorio rischia di diventare un semplice sfondo promozionale.",en:"Growth accelerates, but the territory risks becoming a promotional backdrop."}},
+  {label:{it:"Rifiuti ogni espansione",en:"Reject any expansion"},desc:{it:"Proteggi la scala locale e il controllo diretto.",en:"Protect local scale and direct control."},delta:{budget:-8,resilience:3,sustainability:4,identity:9,trust:2},feedback:{it:"La coerenza resta alta, ma perdi un’occasione di crescita potenzialmente sostenibile.",en:"Coherence remains high, but you lose a potentially sustainable growth opportunity."}},
+  {label:{it:"Negozi un’espansione graduale con soglie di qualità",en:"Negotiate gradual expansion with quality thresholds"},desc:{it:"Cresci senza rinunciare agli standard territoriali.",en:"Grow without giving up territorial standards."},delta:{budget:8,resilience:8,sustainability:5,identity:8,trust:9},feedback:{it:"La crescita diventa una scelta governata, non un automatismo.",en:"Growth becomes a governed choice, not an automatic process."}}
+ ]},
+{
+ chapter:{it:"Capitolo 4 · Futuro",en:"Chapter 4 · Future"},
+ caption:{it:"L’innovazione è una capacità collettiva.",en:"Innovation is a collective capacity."},
+ captionCopy:{it:"Non un oggetto da acquistare.",en:"Not an object to purchase."},
+ image:"https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Come investi il budget residuo?",en:"How do you invest the remaining budget?"},
+ text:{it:"La filiera è operativa. Devi decidere come rafforzarla nei prossimi anni.",en:"The chain is operational. You must decide how to strengthen it over the next few years."},
+ options:[
+  {label:{it:"Una grande campagna pubblicitaria nazionale",en:"A major national advertising campaign"},desc:{it:"Punti sulla notorietà immediata.",en:"Aim for immediate visibility."},delta:{budget:-11,resilience:0,sustainability:0,identity:1,trust:1},feedback:{it:"La notorietà cresce, ma non risolve i punti deboli strutturali.",en:"Visibility grows, but structural weaknesses remain."}},
+  {label:{it:"Laboratorio permanente con scuole e produttori",en:"Permanent lab with schools and producers"},desc:{it:"Costruisci competenze, sperimentazione e ricambio generazionale.",en:"Build skills, experimentation and generational renewal."},delta:{budget:-9,resilience:12,sustainability:8,identity:10,trust:10},feedback:{it:"L’innovazione diventa una pratica diffusa nel territorio.",en:"Innovation becomes a widespread practice across the territory."}},
+  {label:{it:"Fondo di riserva per future emergenze",en:"Reserve fund for future emergencies"},desc:{it:"Mantieni liquidità e capacità di risposta.",en:"Maintain liquidity and response capacity."},delta:{budget:-4,resilience:10,sustainability:1,identity:0,trust:3},feedback:{it:"La prudenza rafforza la stabilità, ma genera meno apprendimento collettivo.",en:"Prudence strengthens stability, but generates less collective learning."}}
+ ]},
+{
+ chapter:{it:"Capitolo 4 · Futuro",en:"Chapter 4 · Future"},
+ caption:{it:"Il valore finale è una relazione.",en:"Final value is a relationship."},
+ captionCopy:{it:"Tra prodotto, luoghi e persone.",en:"Between product, places and people."},
+ image:"https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?auto=format&fit=crop&w=1500&q=86",
+ title:{it:"Quale eredità vuoi lasciare?",en:"What legacy do you want to leave?"},
+ text:{it:"Il progetto deve diventare riconoscibile nel tempo. Quale output finale scegli per restituire il percorso alla comunità?",en:"The project must remain recognisable over time. Which final output do you choose to return the journey to the community?"},
+ options:[
+  {label:{it:"Un semplice report commerciale",en:"A simple commercial report"},desc:{it:"Riassumi risultati e numeri principali.",en:"Summarise main results and figures."},delta:{budget:2,resilience:0,sustainability:1,identity:-5,trust:-1},feedback:{it:"Il report è utile, ma non rende visibile la complessità territoriale della filiera.",en:"The report is useful, but does not reveal the territorial complexity of the chain."}},
+  {label:{it:"Mappa narrativa digitale della filiera",en:"Digital narrative map of the chain"},desc:{it:"Colleghi luoghi, produttori, dati, memorie e scelte.",en:"Connect places, producers, data, memories and choices."},delta:{budget:-6,resilience:4,sustainability:4,identity:15,trust:13},feedback:{it:"La mappa rende il sistema leggibile e restituisce valore ai territori coinvolti.",en:"The map makes the system legible and returns value to the territories involved."}},
+  {label:{it:"Evento di lancio con comunicazione nazionale",en:"Launch event with national communication"},desc:{it:"Massimizzi la visibilità nel breve periodo.",en:"Maximise short-term visibility."},delta:{budget:-7,resilience:0,sustainability:0,identity:4,trust:2},feedback:{it:"L’evento crea attenzione, ma la memoria del progetto resta fragile.",en:"The event attracts attention, but the project’s memory remains fragile."}}
+ ]}
+];
+
+let lang="it";
+let current=0;
+let scores={budget:70,resilience:50,sustainability:50,identity:50,trust:50};
+let selected=[];
+const byId=id=>document.getElementById(id);
+function clamp(v){return Math.max(0,Math.min(100,v))}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+   const key=el.dataset.i18n;
+   if(translations[lang][key]!==undefined) el.innerHTML=translations[lang][key];
+ });
+ document.querySelectorAll(".lang-switch").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+ if(!byId("game").classList.contains("hidden")) renderMission();
+ if(!byId("result").classList.contains("hidden")) renderResult();
+}
+document.querySelectorAll(".lang-switch").forEach(btn=>btn.onclick=()=>{lang=btn.dataset.lang;applyLang()});
+byId("learnMore").onclick=()=>byId("about").scrollIntoView({behavior:"smooth"});
+byId("startGame").onclick=()=>{resetGame();byId("landing").classList.add("hidden");byId("result").classList.add("hidden");byId("game").classList.remove("hidden");byId("restartTop").style.display="inline-flex";window.scrollTo({top:0,behavior:"smooth"});renderMission()};
+byId("restartTop").onclick=()=>{resetGame();renderMission();window.scrollTo({top:0,behavior:"smooth"})};
+byId("restart").onclick=()=>{resetGame();byId("result").classList.add("hidden");byId("game").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});renderMission()};
+byId("backHome").onclick=()=>{byId("result").classList.add("hidden");byId("landing").classList.remove("hidden");byId("restartTop").style.display="none";window.scrollTo({top:0,behavior:"smooth"})};
+function resetGame(){current=0;scores={budget:70,resilience:50,sustainability:50,identity:50,trust:50};selected=[];updateStats()}
+function updateStats(){
+ Object.keys(scores).forEach(k=>byId(k).textContent=clamp(scores[k]));
+}
+function renderMission(){
+ const m=missions[current];
+ byId("progressLabel").textContent=(lang==="it"?"Decisione ":"Decision ")+(current+1)+" / "+missions.length;
+ byId("progressBar").style.width=((current)/missions.length*100)+"%";
+ byId("chapterLabel").textContent=m.chapter[lang];
+ byId("missionImage").style.backgroundImage=`url("${m.image}")`;
+ byId("captionTitle").textContent=m.caption[lang];
+ byId("captionCopy").textContent=m.captionCopy[lang];
+ byId("questionNumber").textContent=(lang==="it"?"Decisione strategica ":"Strategic decision ")+(current+1);
+ byId("questionTitle").textContent=m.title[lang];
+ byId("questionText").textContent=m.text[lang];
+ byId("feedback").classList.add("hidden");
+ const wrap=byId("options");wrap.innerHTML="";wrap.classList.remove("hidden");
+ m.options.forEach((o,i)=>{
+   const b=document.createElement("button");b.className="option-btn";
+   b.innerHTML=`<strong>${o.label[lang]}</strong><span>${o.desc[lang]}</span>`;
+   b.onclick=()=>chooseOption(i);wrap.appendChild(b);
+ });
+ updateStats();
+}
+function chooseOption(i){
+ const m=missions[current],o=m.options[i];
+ Object.entries(o.delta).forEach(([k,v])=>scores[k]=clamp(scores[k]+v));
+ selected.push({mission:m.title,choice:o.label});
+ updateStats();
+ byId("options").classList.add("hidden");
+ byId("feedback").classList.remove("hidden");
+ const total=Object.values(o.delta).reduce((a,b)=>a+b,0);
+ byId("feedbackBox").classList.toggle("bad",total<0);
+ byId("feedbackTitle").textContent=total>=0?(lang==="it"?"Scelta registrata":"Choice recorded"):(lang==="it"?"Attenzione agli effetti collaterali":"Mind the side effects");
+ byId("feedbackText").textContent=o.feedback[lang];
+}
+byId("nextBtn").onclick=()=>{
+ current++;
+ if(current>=missions.length){byId("game").classList.add("hidden");byId("result").classList.remove("hidden");byId("restartTop").style.display="none";window.scrollTo({top:0,behavior:"smooth"});renderResult();}
+ else renderMission();
+};
+function averageScore(){return Math.round((scores.resilience+scores.sustainability+scores.identity+scores.trust)/4)}
+function renderResult(){
+ const avg=averageScore();
+ let title,text;
+ if(avg>=78 && scores.budget>=20){
+   title=lang==="it"?"Una filiera territoriale matura.":"A mature territorial chain.";
+   text=lang==="it"?"Hai costruito un sistema capace di tenere insieme produzione, adattamento, credibilità e identità. La Valle del Levante non è diventata un semplice sfondo: è parte della governance della filiera.":"You built a system that connects production, adaptation, credibility and identity. Valle del Levante did not become a mere backdrop: it is part of the chain’s governance.";
+ } else if(avg>=62 && scores.budget>=10){
+   title=lang==="it"?"Una base solida, ancora da consolidare.":"A solid base, still to consolidate.";
+   text=lang==="it"?"La filiera ha una direzione credibile. Alcune decisioni restano da rafforzare per trasformare un buon progetto in un sistema realmente resiliente e riconoscibile.":"The chain has a credible direction. Some decisions still need strengthening to turn a good project into a truly resilient and distinctive system.";
+ } else if(scores.budget<10){
+   title=lang==="it"?"Un progetto ambizioso, ma finanziariamente fragile.":"An ambitious but financially fragile project.";
+   text=lang==="it"?"Hai investito molto nella qualità del sistema, ma il budget residuo è insufficiente. Una filiera resiliente deve saper distribuire gli investimenti nel tempo.":"You invested heavily in system quality, but the remaining budget is insufficient. A resilient chain must spread investment over time.";
+ } else {
+   title=lang==="it"?"Una filiera veloce, ma vulnerabile.":"A fast but vulnerable chain.";
+   text=lang==="it"?"Il progetto genera risultati nel breve periodo, ma ha perso alcuni legami essenziali con territorio, risorse e comunità. La resilienza richiede una visione più integrata.":"The project delivers short-term results, but has lost essential links with territory, resources and communities. Resilience requires a more integrated vision.";
+ }
+ byId("resultTitle").textContent=title;
+ byId("resultText").textContent=text;
+ ["budget","resilience","sustainability","identity","trust"].forEach(k=>byId("r"+k).textContent=scores[k]);
+ const recap=byId("recap");recap.innerHTML="";
+ selected.forEach((s,i)=>{
+  const d=document.createElement("div");d.className="recap-item";
+  d.innerHTML=`<b>${i+1}. ${s.mission[lang]}</b><br>${s.choice[lang]}`;
+  recap.appendChild(d);
+ });
+}
+applyLang();
+</script>
+</body>
+</html>
